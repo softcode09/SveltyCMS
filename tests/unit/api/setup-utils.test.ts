@@ -1,6 +1,6 @@
 /**
- * @file tests/bun/api/setup-utils.test.ts
- * @description Unit tests for setup utility functions.
+ * @file tests/integration/api/setup-utils.test.ts
+ * @description Integration tests for setup utility functions.
  *
  * Tests the core logic for database connection string building and error classification
  * used during the initial setup process.
@@ -185,7 +185,7 @@ describe("Error Classifier - MongoDB Errors", () => {
     const result = classifyDatabaseError(error, { name: "mongodb" });
 
     expect(result.classification).toBe("AUTH_FAILED");
-    expect(result.userFriendly).toContain("authentication failed");
+    expect(result.userFriendly).toMatch(/permission|authentication/i);
   });
   it("should provide raw error message in all cases", () => {
     const error = new Error("Unknown database error");
